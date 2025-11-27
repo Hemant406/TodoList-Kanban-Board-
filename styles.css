@@ -1,0 +1,212 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+:root{
+    /* background-color */
+    --bg-color: rgb(10, 10, 10);
+    --bg-color-2:#333;
+
+    /* color */
+    --color:#f2f0f0;
+
+    /* spacing */
+    --space-sm : 4px;
+    --space-md : 8px;
+    --space-lg : 12px;
+    --space-xl : 18px;
+    --space-2xl : 24px;
+    --space-3xl : 28px;
+    --space-4xl : 32px;
+    --space-5xl : 46px;
+    --space-6xl : 60px;
+
+    /* border-radius */
+
+    --border-sm : 4px;
+    --border-md: 8px;
+    --border-lg: 16px;
+    --border-xl: 32px;
+    --border-2xl: 40px;
+
+    /* button color  */
+    --btn-color:#333;
+    --btn-color-2:#e22c2c;
+}
+
+body{
+    color: var(--color);
+    background-color: var(--bg-color);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+main{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding:var(--space-xl);
+}
+
+ .navbar .btn{
+    padding: var(--space-lg) var(--space-xl);
+    font-size: 14px;
+    border:none;
+    border-radius: var(--border-md);
+    text-align: center;
+    background-color: var(--btn-color);
+    color: var(--color);
+    cursor: pointer;
+}
+
+.navbar .btn:active{
+    transform: scale(0.95);
+}
+section{
+    flex-grow: 1;
+}
+section .content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-xl);
+    gap: 20px;
+    transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+section .content .data {
+    background-color: var(--bg-color-2);
+    width: 100%;
+    padding: var(--space-lg);
+    height: 100%;
+    border-radius: var(--border-md);
+}
+
+section .content .data .data-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section .content .data .info{
+    padding: var(--space-md) var(--space-lg);
+    background-color: #444;
+    margin-top: 10px;
+    border-radius: var(--border-md);
+    display: flex;
+    flex-direction: column;
+    gap:5px;
+    cursor: grab;
+}
+section .content .data .info button{
+    padding: var(--space-md) var(--space-lg);
+    width: fit-content;
+    align-self: flex-end;
+    border: none;
+    border-radius:var(--border-md);
+    color: var(--color);
+    background-color: var(--btn-color-2);
+    text-align: center;
+    cursor: pointer;
+}
+
+section .content .data .info button:active{
+    transform: scale(0.95);
+}
+
+section .content .hover-over{
+    border: 2px dashed var(--color);
+    scale: 1.04;
+}
+.modal{
+    display: none;
+    justify-content: center;
+}
+
+.active{
+    display: flex;
+}
+
+.modal .add-task{
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #222;
+    width: fit-content;
+    padding: var(--space-6xl);
+    border-radius: var(--border-md);
+    
+}
+
+.modal .add-task input{
+    padding: var(--space-lg);
+    outline: none;
+    background: #555;
+    color: white;
+    border: none;
+    border-radius: var(--border-md);
+    width: 350px;
+    /* text-align: center; */
+}
+
+.modal .add-task input::placeholder{
+    color: var(--color);
+}
+
+.modal .add-task textarea{
+    padding: var(--space-lg);
+    outline: none;
+    background: #555;
+    color: var(--color);
+    border: none;
+    border-radius: var(--border-md);
+    width: 350px;
+    height: 150px;
+}
+
+.modal .add-task textarea::placeholder{
+    color: var(--color);
+}
+
+.modal .add-task button{
+    padding: var(--space-lg) var(--space-xl);
+    border: none;
+    border-radius: var(--border-md);
+    color: var(--color);
+    background-color: var(--btn-color);
+    cursor: pointer;
+}
+
+.modal .add-task button:active{
+    scale: 0.95;
+}
+
+.modal .bg{
+    position: absolute;
+    background-color: #33333391;
+    backdrop-filter: blur(4px);
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+}
